@@ -5,9 +5,9 @@ import MindbodyCheckoutLink from "./MindbodyCheckoutLink";
 
 const privates = [
   { title: "Single Private", price: "$120", perSession: "", validity: "60-minute session", id: "100014" },
-  { title: "3-Pack Private", was: "$360", price: "$320", perSession: "$106.67 per session", validity: "Valid 2 months", id: "100040" },
-  { title: "5-Pack Private", was: "$575", price: "$500", perSession: "$100 per session", validity: "Valid 3 months", id: "100015", featured: true },
-  { title: "10-Pack Private", was: "$1,100", price: "$950", perSession: "$95 per session", validity: "Valid 4 months", id: "100016" },
+  { title: "3-Pack Private", price: "$360", perSession: "$120 per session", validity: "Valid 2 months", id: "100040" },
+  { title: "5-Pack Private", price: "$575", perSession: "$115 per session", validity: "Valid 3 months", id: "100015", featured: true },
+  { title: "10-Pack Private", price: "$1,100", perSession: "$110 per session", validity: "Valid 4 months", id: "100016" },
 ] as const;
 
 const events = [
@@ -60,12 +60,6 @@ export default function PrivateCards() {
                 <p className="bf-card__meta">{featured ? "Best value" : "Private training"}</p>
                 <h3 className="bf-card__name font-display">{p.title}</h3>
                 <div className="bf-card__price">
-                  {"was" in p ? (
-                    <p className="bf-card__was">
-                      <span className="sr-only">Regular price </span>
-                      <s>{p.was}</s>
-                    </p>
-                  ) : null}
                   <p className="bf-card__now">{p.price}</p>
                 </div>
                 <div className="bf-card__note">
