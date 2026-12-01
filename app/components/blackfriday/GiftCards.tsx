@@ -1,11 +1,11 @@
 "use client";
 
+import MindbodyGiftCardButton from "../MindbodyGiftCardButton";
 import MindbodyCheckoutLink from "../MindbodyCheckoutLink";
 import { useBlackFridayActive } from "./useBlackFridayActive";
 import { formatUsd, PHONE_DISPLAY, STUDIO_SMS_HREF } from "../../lib/blackFridayCampaign";
 
 /** Standard gift card service (buyer picks $50–$200 in Mindbody checkout). */
-const STANDARD_GIFT_CARD_ID = "100055";
 
 /**
  * Black Friday gift cards are separate Mindbody gift card services already priced at
@@ -65,9 +65,17 @@ export default function GiftCards() {
           ))}
         </div>
       ) : (
-        <MindbodyCheckoutLink type="gift-card-link" itemId={STANDARD_GIFT_CARD_ID} className="bf-btn bf-btn--solid">
-          Buy a Gift Card
-        </MindbodyCheckoutLink>
+        <div className="bf-grid bf-grid--packs" style={{ maxWidth: "22rem", marginInline: "auto", gridTemplateColumns: "1fr" }}>
+          <article className="bf-card bf-card--featured">
+            <p className="bf-card__meta">Gift card</p>
+            <h3 className="bf-card__name font-display">Custom Gift Card</h3>
+            <div className="bf-card__price">
+              <p className="bf-card__now">$50–$200</p>
+            </div>
+            <p className="bf-card__note">Choose any amount at checkout.</p>
+            <MindbodyGiftCardButton />
+          </article>
+        </div>
       )}
     </section>
   );

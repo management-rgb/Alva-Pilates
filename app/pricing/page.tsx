@@ -6,6 +6,7 @@ import MembershipCards from "../components/MembershipCards";
 import BlackFridayMemberships from "../components/blackfriday/BlackFridayMemberships";
 import ClassPackCards from "../components/ClassPackCards";
 import BlackFridayClassPacks from "../components/blackfriday/BlackFridayClassPacks";
+import PrivateCards from "../components/PrivateCards";
 import GiftCards from "../components/blackfriday/GiftCards";
 import IntroOffers from "../components/blackfriday/IntroOffers";
 import { useHashRealign } from "../components/blackfriday/useHashRealign";
@@ -27,6 +28,7 @@ export default function PricingPage() {
           <BlackFridayClassPacks />
         </div>
         <ClassPackCards />
+        <PrivateCards />
         <GiftCards />
       </main>
 
