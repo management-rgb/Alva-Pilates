@@ -51,11 +51,11 @@ export default function HomePageClient() {
 
       {/* Light → charcoal gradient bridge. Membership and private training sit
           together as one dark "ways to continue" chapter. */}
-      <div className="flow-into-dark" aria-hidden />
+      <div className="flow-into-dark flow-wine" aria-hidden />
       <FoundingMemberSection />
       <HomePrivateTeaser />
       {/* Charcoal → light gradient bridge */}
-      <div className="flow-out-of-dark" aria-hidden />
+      <div className="flow-out-of-dark flow-wine" aria-hidden />
 
       {/* Social proof right before the new-client offer */}
       <GoogleReviews />

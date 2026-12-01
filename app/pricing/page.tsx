@@ -2,8 +2,9 @@
 
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import MindbodyBrandedWidget from "../components/MindbodyBrandedWidget";
+import MembershipCards from "../components/MembershipCards";
 import BlackFridayMemberships from "../components/blackfriday/BlackFridayMemberships";
+import ClassPackCards from "../components/ClassPackCards";
 import BlackFridayClassPacks from "../components/blackfriday/BlackFridayClassPacks";
 import GiftCards from "../components/blackfriday/GiftCards";
 import IntroOffers from "../components/blackfriday/IntroOffers";
@@ -21,10 +22,11 @@ export default function PricingPage() {
       <main className="mx-auto w-full max-w-[112rem] px-4 pb-20 pt-28 sm:px-6 lg:px-10 lg:pt-32">
         <IntroOffers />
         <BlackFridayMemberships />
-        <MindbodyBrandedWidget widgetType="Pricing" widgetId="706724e71a" />
+        <MembershipCards />
         <div className="mt-16">
           <BlackFridayClassPacks />
         </div>
+        <ClassPackCards />
         <GiftCards />
       </main>
 

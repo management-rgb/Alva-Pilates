@@ -625,10 +625,10 @@ body {
 /* The single immersive charcoal section — warm charcoal + soft top light */
 .surface-charcoal-soft,
 .surface-dark-surface {
-  background-color: var(--dark);
+  background-color: var(--bf-wine);
   background-image: radial-gradient(
     circle at 50% 0%,
-    rgba(255, 255, 255, 0.07),
+    rgba(214, 191, 152, 0.14),
     transparent 68%
   );
   color: var(--surface);
@@ -727,6 +727,34 @@ body {
     var(--surface-muted) 70%,
     var(--background) 100%
   );
+}
+
+/* Burgundy variants of the bands that bridge into / out of the wine section */
+.flow-into-dark.flow-wine {
+  background-image: linear-gradient(180deg, var(--background) 0%, var(--surface-muted) 32%, #3a1a22 82%, var(--bf-wine) 100%);
+}
+.flow-out-of-dark.flow-wine {
+  background-image: linear-gradient(180deg, var(--bf-wine) 0%, #3a1a22 20%, var(--surface-muted) 70%, var(--background) 100%);
+}
+
+/* Burgundy accents on the light pages: primary buttons and the footer */
+.btn-primary,
+.btn-clay,
+.btn-espresso {
+  background-color: var(--bf-wine);
+}
+.surface-charcoal .btn-primary,
+.surface-dark .btn-primary,
+.surface-ink .btn-primary,
+.surface-espresso .btn-primary,
+.surface-dark-surface .btn-primary,
+.surface-charcoal-soft .btn-primary,
+.surface-graphite .btn-primary {
+  background-color: var(--surface);
+  color: var(--bf-wine);
+}
+footer.surface-dark {
+  background-color: var(--bf-deep);
 }
 
 /* ========================================
@@ -2442,3 +2470,7 @@ header a.healcode-login-register-text-link:focus-visible {
 .bf-compact__terms p { max-width: 40rem; margin: 0.25rem auto 0; line-height: 1.6; }
 
 .bf-arch__packs--merch { margin-top: 0.2rem; }
+
+/* Compact term toggle inside membership cards */
+.bf-tabs--sm { margin-top: 0.5rem; align-self: flex-start; }
+.bf-tabs--sm .bf-tab { min-height: 2.25rem; padding: 0 0.9rem; font-size: 0.6875rem; }

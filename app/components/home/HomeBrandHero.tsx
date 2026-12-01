@@ -77,20 +77,20 @@ export default function HomeBrandHero() {
 
         <div className="lg:col-span-5 lg:col-start-8 lg:justify-self-end">
           <Reveal delay={0.24}>
-            <div className="relative w-full max-w-md rounded-[8px] border border-[rgba(74,64,50,0.16)] bg-[rgba(248,244,238,0.97)] p-7 shadow-[0_18px_48px_-34px_rgba(30,22,14,0.28)] backdrop-blur-[2px] sm:p-9">
+            <div className="relative w-full max-w-md rounded-[8px] border border-[rgba(214,191,152,0.55)] bg-[rgba(251,244,234,0.97)] p-7 shadow-[0_18px_48px_-30px_rgba(42,19,23,0.55)] before:pointer-events-none before:absolute before:inset-[5px] before:rounded-[5px] before:border before:border-[rgba(214,191,152,0.5)] before:content-[''] backdrop-blur-[2px] sm:p-9">
               <HalloweenSpider />
-              <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-[#201f1c]">
+              <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-[var(--bf-wine)]">
                 New clients
               </p>
               <p className="mt-2.5 text-[0.8125rem] leading-relaxed text-[#6d6c68]">
                 Try every class before you commit.
               </p>
 
-              <div className="mt-8 border-t border-[rgba(74,64,50,0.14)] pt-8 sm:mt-9 sm:pt-9">
+              <div className="mt-8 border-t border-[rgba(74,31,42,0.16)] pt-8 sm:mt-9 sm:pt-9">
                 <p className="text-[0.75rem] font-medium uppercase tracking-[0.18em] text-[#6d6c68]">
                   15 Days Unlimited
                 </p>
-                <p className="mt-3 font-heading text-[4.25rem] font-semibold leading-[0.82] tracking-[-0.045em] text-[#201f1c] sm:text-[4.75rem]">
+                <p className="mt-3 font-heading text-[4.25rem] font-semibold leading-[0.82] tracking-[-0.045em] text-[var(--bf-wine)] sm:text-[4.75rem]">
                   {unlimited.price}
                 </p>
                 <p className="mt-4 text-[0.8125rem] leading-[1.7] text-[#6d6c68]">
@@ -102,7 +102,7 @@ export default function HomeBrandHero() {
 
               <Link
                 href="/pricing#get-started"
-                className="group mt-9 inline-flex min-h-[3rem] w-full items-center justify-center gap-2 rounded-[10px] bg-[var(--dark)] px-8 text-[0.8125rem] font-medium tracking-[0.02em] text-paper transition-[background-color] duration-300 ease-out hover:bg-[#4a453f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dark)] focus-visible:ring-offset-2"
+                className="group mt-9 inline-flex min-h-[3rem] w-full items-center justify-center gap-2 rounded-[10px] bg-[var(--bf-wine)] px-8 text-[0.8125rem] font-medium tracking-[0.02em] text-paper transition-[background-color] duration-300 ease-out hover:bg-[var(--bf-deep)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bf-wine)] focus-visible:ring-offset-2"
               >
                 Start Your Intro
                 <ArrowRight
