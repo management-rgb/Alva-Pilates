@@ -5,7 +5,7 @@
  */
 
 /** Flip to false to pull the announcement bar early (e.g. if RSVP is ever down). */
-export const holidayRsvpLive = true;
+export const holidayRsvpLive = false;
 
 /** Bar hides after the party: end of Friday Dec 18, 2026, studio time. */
 export const holidayBarEndsAt = "2026-12-18T23:59:59-08:00";
