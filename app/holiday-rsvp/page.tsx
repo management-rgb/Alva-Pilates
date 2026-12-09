@@ -2,6 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 
+import HolidayInvitationCard from "../components/holiday/HolidayInvitationCard"; // HOLIDAY
+
 type Attending = "yes" | "maybe" | "no";
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -42,8 +44,8 @@ export default function HolidayRsvpPage() {
   }
 
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-[var(--bf-ivory)] px-5 py-14 text-[var(--bf-ink)]">
-      <div className="w-full max-w-md">
+    <main className="flex min-h-dvh items-center justify-center bg-[var(--bf-ivory)] px-4 py-8 text-[var(--bf-ink)] sm:px-5 sm:py-14">
+      <HolidayInvitationCard>
         <p className="text-center text-[0.6875rem] font-medium uppercase tracking-[0.28em] text-[var(--bf-wine-soft)]">
           Alva Pilates
         </p>
@@ -148,7 +150,7 @@ export default function HolidayRsvpPage() {
             </button>
           </form>
         )}
-      </div>
+      </HolidayInvitationCard>
     </main>
   );
 }

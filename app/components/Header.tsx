@@ -15,6 +15,7 @@ import SummerResetAnnouncementBar from "./SummerResetAnnouncementBar";
 import { summerResetEnabled } from "../lib/summerResetCopy";
 import BlackFridayAnnouncementBar from "./blackfriday/BlackFridayAnnouncementBar";
 import { STUDIO_SMS_HREF } from "../lib/site";
+import HolidayAnnouncementBar from "./holiday/HolidayAnnouncementBar"; // HOLIDAY
 import MindbodyAccountLink from "./MindbodyAccountLink";
 
 const MENU_EASE = [0.22, 1, 0.36, 1] as const;
@@ -254,6 +255,7 @@ export default function Header() {
       </div>
 
       {!isMenuOpen ? <BlackFridayAnnouncementBar /> : null}
+      {!isMenuOpen ? <HolidayAnnouncementBar /> : null} {/* HOLIDAY */}
       {!isMenuOpen && summerResetEnabled ? <SummerResetAnnouncementBar /> : null}
 
       <AnimatePresence>

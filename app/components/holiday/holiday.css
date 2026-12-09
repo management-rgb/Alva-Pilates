@@ -1,0 +1,163 @@
+/* "December, with Love": all seasonal styling. Delete with the folder. */
+:root {
+  --hol-velvet: #5a1a2b;
+  --hol-velvet-deep: #3a0f1b;
+  --hol-velvet-light: #7a2a3e;
+  --hol-pine: #2f4a3a;
+  --hol-pine-light: #496b56;
+  --hol-ivory: #faf5ec;
+  --hol-gold: #d6bf98;
+}
+
+/* ---- Announcement bar ---- */
+.hol-bar {
+  width: 100%;
+  background: var(--hol-ivory);
+  border-bottom: 1px solid var(--hol-gold);
+  box-shadow: inset 0 -2px 0 rgba(47, 74, 58, 0.35);
+}
+.hol-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 0.6rem;
+  padding: 0.6rem 1rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: var(--hol-velvet);
+  text-align: center;
+  text-decoration: none;
+}
+@media (min-width: 640px) {
+  .hol-bar__inner { font-size: 0.75rem; padding-block: 0.7rem; }
+}
+.hol-bar__cta {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hol-bar__inner:focus-visible {
+  outline: 2px solid var(--hol-velvet);
+  outline-offset: -4px;
+}
+
+/* ---- Hero note: bow + handwriting above the eyebrow, in the text flow (never overlaps) ---- */
+.hol-hero {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.6rem;
+  margin-bottom: 1.75rem;
+}
+.hol-hero__script { animation: hol-write 1.8s ease-in-out 1.5s both; }
+@keyframes hol-write {
+  from { clip-path: inset(-10% 100% -10% 0); opacity: 0.4; }
+  to { clip-path: inset(-10% -4% -10% 0); opacity: 1; }
+}
+.hol-hero__art { width: 9.5rem; flex: none; filter: drop-shadow(0 4px 8px rgba(20, 5, 10, 0.35)); }
+.hol-hero__svg { display: block; width: 100%; height: auto; }
+.hol-hero__script {
+  color: #f1e3c8;
+  font-size: 2.1rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+@media (min-width: 1024px) {
+  .hol-hero__art { width: 13rem; }
+  .hol-hero__script { font-size: 3rem; }
+}
+@keyframes hol-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---- RSVP invitation card ---- */
+.hol-card {
+  position: relative;
+  background: var(--hol-ivory);
+  border: 1px solid var(--hol-gold);
+  box-shadow: 0 24px 60px -34px rgba(58, 15, 27, 0.5);
+  padding: 3.25rem 1.5rem 2rem;
+}
+.hol-card::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(214, 191, 152, 0.6);
+  pointer-events: none;
+}
+@media (min-width: 640px) {
+  .hol-card { padding: 3.75rem 2.5rem 2.5rem; }
+}
+.hol-ribbon {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2.1rem;
+  height: 2.6rem;
+  background: linear-gradient(90deg, var(--hol-velvet-deep), var(--hol-velvet) 45%, var(--hol-velvet-light) 55%, var(--hol-velvet-deep));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+}
+.hol-card__sprig {
+  display: block;
+  margin: 0 auto 0.75rem;
+  width: 4.5rem;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hol-hero__script, .hol-twinkle > * { animation: none; }
+}
+
+/* ---- Bow on the hero intro card ---- */
+.hol-card-bow {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  transform: translateY(-55%);
+  pointer-events: none;
+}
+.hol-card-bow__art { animation: hol-fade 1.8s ease-out 0.6s both; }
+.hol-card-bow__art {
+  width: 5.5rem;
+  height: auto;
+  filter: drop-shadow(0 5px 8px rgba(20, 5, 10, 0.3));
+}
+@media (min-width: 640px) {
+  .hol-card-bow__art { width: 6.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hol-card-bow__art { animation: none; }
+}
+
+/* ---- Hero burgundy Christmas wallpaper (opaque; sits over the photo, under the text) ---- */
+.hol-paper { position: absolute; inset: 0; pointer-events: none; background: #4a1424; animation: hol-fade-plain 1.2s ease-out both; }
+.hol-paper__pattern {
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%22180%22 viewBox=%220 0 180 180%22%3E%3Cg stroke=%22%23496b56%22 stroke-width=%222%22 stroke-linecap=%22round%22 fill=%22none%22 opacity=%220.75%22%3E%3Cpath d=%22M22 40 H62%22/%3E%3Cpath d=%22M30 40l-4-7M30 40l-4 7M40 40l-4-8M40 40l-4 8M50 40l4-8M50 40l4 8M58 40l3-6M58 40l3 6%22/%3E%3C/g%3E%3Cg stroke=%22%23d6bf98%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 opacity=%220.5%22%3E%3Cpath d=%22M135 22v20M125 32h20M128 25l14 14M142 25l-14 14%22/%3E%3C/g%3E%3Cg fill=%22%23d6bf98%22 opacity=%220.4%22%3E%3Ccircle cx=%2290%22 cy=%2214%22 r=%221.8%22/%3E%3Ccircle cx=%2214%22 cy=%22104%22 r=%221.8%22/%3E%3Ccircle cx=%22166%22 cy=%22104%22 r=%221.8%22/%3E%3Ccircle cx=%2290%22 cy=%22168%22 r=%221.8%22/%3E%3C/g%3E%3Cg opacity=%220.8%22%3E%3Cpath d=%22M90 96 C80 80 64 84 66 96 C68 106 82 104 90 98Z%22 fill=%22%237a2a3e%22/%3E%3Cpath d=%22M90 96 C100 80 116 84 114 96 C112 106 98 104 90 98Z%22 fill=%22%237a2a3e%22/%3E%3Cpath d=%22M88 100l-8 16 6-3 3 6 4-17zM92 100l8 16-6-3-3 6-4-17z%22 fill=%22%236a2234%22/%3E%3Crect x=%2285%22 y=%2292%22 width=%2210%22 height=%229%22 rx=%223%22 fill=%22%235a1a2b%22/%3E%3C/g%3E%3Cg fill=%22%23d6bf98%22 opacity=%220.55%22%3E%3Cpath d=%22M45 148l2.2 6.3 6.3 2.2-6.3 2.2-2.2 6.3-2.2-6.3-6.3-2.2 6.3-2.2z%22/%3E%3C/g%3E%3Cg stroke=%22%23496b56%22 stroke-width=%222%22 stroke-linecap=%22round%22 fill=%22none%22 opacity=%220.75%22%3E%3Cpath d=%22M122 150 H162%22/%3E%3Cpath d=%22M130 150l-4-7M130 150l-4 7M140 150l-4-8M140 150l-4 8M150 150l4-8M150 150l4 8M158 150l3-6M158 150l3 6%22/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+/* Quiet the pattern behind the headline so type stays crisp. */
+.hol-paper__vignette {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(42, 12, 20, 0.7) 0%, rgba(42, 12, 20, 0.35) 45%, transparent 75%),
+    linear-gradient(180deg, rgba(42, 12, 20, 0.35) 0%, transparent 30%, rgba(42, 12, 20, 0.5) 100%);
+}
+@keyframes hol-fade-plain { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hol-paper { animation: none; } }
+
+/* Soft sparkle twinkle trailing the sleigh */
+.hol-twinkle > * { transform-box: fill-box; transform-origin: center; animation: hol-twinkle 3.2s ease-in-out infinite; }
+.hol-twinkle > :nth-child(2) { animation-delay: 0.8s; }
+.hol-twinkle > :nth-child(3) { animation-delay: 1.6s; }
+.hol-twinkle > :nth-child(4) { animation-delay: 0.4s; }
+.hol-twinkle > :nth-child(5) { animation-delay: 2.1s; }
+.hol-twinkle > :nth-child(6) { animation-delay: 1.2s; }
+@keyframes hol-twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.15); } }

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "../sections/Reveal";
 import { HalloweenSpider } from "../HalloweenEffects";
+import HolidayHeroWallpaper from "../holiday/HolidayHeroWallpaper"; // HOLIDAY
+import HolidayAccent, { HolidayCardBow } from "../holiday/HolidayHeroAccent"; // HOLIDAY
 import { useParallax } from "../../hooks/useParallax";
 import { studioImagery } from "../../lib/studioImagery";
 import { summerResetOfferCards } from "../../lib/summerResetCopy";
@@ -35,8 +37,10 @@ export default function HomeBrandHero() {
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(17,17,17,0.35)_0%,rgba(17,17,17,0.12)_30%,rgba(17,17,17,0.2)_55%,rgba(17,17,17,0.55)_80%,rgba(17,17,17,0.88)_100%)]" />
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(17,17,17,0.8)_0%,rgba(17,17,17,0.62)_20%,rgba(17,17,17,0.34)_42%,rgba(17,17,17,0.12)_65%,transparent_85%)]" />
 
+      <HolidayHeroWallpaper /> {/* HOLIDAY */}
       <div className="relative z-10 mx-auto grid w-full max-w-[112rem] items-end gap-y-10 px-5 lg:grid-cols-12 lg:items-center lg:gap-x-12 lg:px-10">
         <div className="max-w-3xl lg:col-span-7 xl:col-span-6">
+          <HolidayAccent /> {/* HOLIDAY */}
           <Reveal>
             <p className="text-[0.6875rem] font-medium uppercase tracking-[0.18em] text-paper/70">
               Movement, elevated.
@@ -78,6 +82,7 @@ export default function HomeBrandHero() {
         <div className="lg:col-span-5 lg:col-start-8 lg:justify-self-end">
           <Reveal delay={0.24}>
             <div className="relative w-full max-w-md rounded-[8px] border border-[rgba(214,191,152,0.55)] bg-[rgba(251,244,234,0.97)] p-7 shadow-[0_18px_48px_-30px_rgba(42,19,23,0.55)] before:pointer-events-none before:absolute before:inset-[5px] before:rounded-[5px] before:border before:border-[rgba(214,191,152,0.5)] before:content-[''] backdrop-blur-[2px] sm:p-9">
+              <HolidayCardBow /> {/* HOLIDAY */}
               <HalloweenSpider />
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-[var(--bf-wine)]">
                 New clients
