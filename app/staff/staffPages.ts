@@ -21,6 +21,11 @@ export const staffPages = [
     description: "Daily habits, new clients, intros, renewals and offers.",
   },
   {
+    href: "/staff/holiday-rsvp",
+    label: "Holiday RSVPs",
+    description: "Soirée de Noël guest list: confirm, waitlist and counts.",
+  },
+  {
     href: "/staff/marketing/summer-reset-capture",
     label: "Summer Reset card",
     description: "Promo card used for the MMS image.",

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 /** Pages where the button would be redundant or out of place. */
-const HIDDEN_ON = ["/book", "/staff", "/marketing"];
+const HIDDEN_ON = ["/book", "/staff", "/marketing", "/holiday-rsvp"];
 
 /**
  * Sections marked with this attribute have their own call to action (e.g. the
