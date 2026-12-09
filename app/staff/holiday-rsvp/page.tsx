@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { STAFF_COOKIE, STAFF_LOGIN, verifySessionToken } from "../../lib/staffAuth";
-import { RSVP_CAPACITY, listRsvps, type RsvpStatus } from "../../lib/holidayRsvp";
+import { RSVP_CAPACITY, listRsvps, rsvpStorageConfigured, type RsvpStatus } from "../../lib/holidayRsvp";
 import StaffBar from "../StaffBar";
 import { updateRsvpStatus } from "./actions";
 
@@ -11,6 +11,20 @@ const LABEL: Record<RsvpStatus, string> = { pending: "Pending", confirmed: "Conf
 
 export default async function HolidayRsvpAdmin() {
   if (!(await verifySessionToken((await cookies()).get(STAFF_COOKIE)?.value))) redirect(STAFF_LOGIN);
+
+  if (!rsvpStorageConfigured()) {
+    return (
+      <div className="min-h-dvh bg-[#FAF8F4] text-[#2f2e2b]">
+        <StaffBar current="/staff/holiday-rsvp" />
+        <main className="mx-auto max-w-xl px-4 py-12 sm:px-6">
+          <h1 className="text-3xl font-semibold">Holiday RSVPs</h1>
+          <p className="mt-3 text-[#625f58]">
+            No guest list is kept right now. Each RSVP is emailed to the studio inbox instead.
+          </p>
+        </main>
+      </div>
+    );
+  }
 
   const rsvps = await listRsvps();
   const count = (s: RsvpStatus) => rsvps.filter((r) => r.status === s).length;

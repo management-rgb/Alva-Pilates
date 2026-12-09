@@ -8,10 +8,10 @@ function escapeHtml(v: string) {
 }
 
 /** Best-effort heads-up to the studio inbox; never blocks or fails the guest's RSVP. */
-async function notifyAdmin(name: string, email: string, attending: string) {
+async function notifyAdmin(name: string, email: string, attending: string): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.JOIN_TEAM_TO_EMAIL;
-  if (!apiKey || !to) return;
+  if (!apiKey || !to) return false;
   const from = process.env.JOIN_TEAM_FROM_EMAIL ?? "Alva Pilates <onboarding@resend.dev>";
   try {
     const response = await fetch("https://api.resend.com/emails", {
@@ -22,13 +22,15 @@ async function notifyAdmin(name: string, email: string, attending: string) {
         to: to.split(",").map((a) => a.trim()),
         reply_to: email,
         subject: `Soirée de Noël RSVP (${attending}): ${name}`,
-        html: `<div style="font-family:Arial,sans-serif;font-size:15px"><p><strong>${escapeHtml(name)}</strong> (${escapeHtml(email)}) answered <strong>${escapeHtml(attending)}</strong>.</p><p>Review and confirm on the staff page: /staff/holiday-rsvp</p></div>`,
-        text: `${name} (${email}) answered ${attending}.\nReview and confirm at /staff/holiday-rsvp`,
+        html: `<div style="font-family:Arial,sans-serif;font-size:15px"><p><strong>${escapeHtml(name)}</strong> (${escapeHtml(email)}) answered <strong>${escapeHtml(attending)}</strong>.</p><p style="color:#6b6b6b">Received ${new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles" })} PT. Reply to this email to answer them directly.</p></div>`,
+        text: `${name} (${email}) answered ${attending}.\nReceived ${new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles" })} PT.`,
       }),
     });
     if (!response.ok) console.error("Holiday RSVP: notify failed", response.status);
+    return response.ok;
   } catch (error) {
     console.error("Holiday RSVP: notify failed", error);
+    return false;
   }
 }
 
@@ -58,12 +60,12 @@ export async function POST(request: Request) {
   if (name.length > 100 || email.length > 200 || !EMAIL_PATTERN.test(email.replace(/\s+/g, ""))) {
     return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
   }
+  // No database connected: the email to the studio inbox is the record.
   if (!rsvpStorageConfigured()) {
-    console.error("Holiday RSVP: Redis env vars are not set");
-    return NextResponse.json(
-      { error: "RSVPs are temporarily unavailable. Please email us instead." },
-      { status: 500 },
-    );
+    if (!(await notifyAdmin(name, email.replace(/\s+/g, ""), attending))) {
+      return NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 500 });
+    }
+    return NextResponse.json({ ok: true });
   }
 
   try {
